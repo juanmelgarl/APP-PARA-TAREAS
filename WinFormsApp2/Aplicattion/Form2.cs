@@ -15,7 +15,6 @@ namespace WinFormsApp2
         {
             InitializeComponent();
 
-            // Configuración del DbContext
             var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
             optionsBuilder.UseSqlServer("Server=JUANI\\SQLEXPRESS;Database=Tarea;Trusted_Connection=True;Encrypt=False;TrustServerCertificate=True");
             tareaService = new Tareaservice(optionsBuilder.Options);
