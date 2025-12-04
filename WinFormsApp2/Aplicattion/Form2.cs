@@ -21,7 +21,7 @@ namespace WinFormsApp2
             tareaService = new Tareaservice(optionsBuilder.Options);
         }
 
-        private void Form2_Load(object sender, EventArgs e)
+        private void Form2_Load(object sender, EventArgs e) //s//
         {
             dgvtarea.DataSourceChanged += Dgvtarea_DataSourceChanged;
             ActualizarGrilla();
