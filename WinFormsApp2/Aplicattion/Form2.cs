@@ -23,7 +23,20 @@ namespace WinFormsApp2
 
         private void Form2_Load(object sender, EventArgs e)
         {
+            dgvtarea.DataSourceChanged += Dgvtarea_DataSourceChanged;
             ActualizarGrilla();
+        }
+        private void Dgvtarea_DataSourceChanged(object sender, EventArgs e)
+        {
+            if (dgvtarea.DataSource is List<Tarea> lista)
+            {
+                txtcantidad.Text = lista.Count.ToString();
+              
+            }
+            else
+            {
+                txtcantidad.Text = "0";
+            }
         }
 
         private void btncrear_Click(object sender, EventArgs e)
@@ -79,6 +92,23 @@ namespace WinFormsApp2
         private void flowLayoutPanel1_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            dgvtarea.DataSource = null;
+            dgvtarea.DataSource = tareaService.OrdenarDesc();
+        }
+
+        private void btntareapendiente_Click(object sender, EventArgs e)
+        {
+            dgvtarea.DataSource = null;
+            dgvtarea.DataSource = tareaService.Tareapendiente();
+        }
+
+        private void txtcantidad_TextChanged(object sender, EventArgs e)
+        {
+            
         }
     }
 }

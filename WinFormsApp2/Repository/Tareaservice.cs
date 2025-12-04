@@ -33,6 +33,21 @@ namespace WinFormsApp2.Repository
 
 
         }
+        public List<Tarea> OrdenarDesc()
+        {
+            using var db = new AppDbContext(_options);
+            return db.Tareas.OrderByDescending(x => x.ID).ToList();
+     
+
+        }
+        public List<Tarea> Tareapendiente()
+         {
+        using var db = new AppDbContext(_options);
+            return db.Tareas.Where(x => x.Estado == false).ToList();
+            
+     
+
+        }
         public void Actualizar(Tarea tarea)
         {
             using var db = new AppDbContext(_options);

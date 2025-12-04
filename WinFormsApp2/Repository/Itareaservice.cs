@@ -11,5 +11,7 @@ namespace WinFormsApp2.Repository
         void Actualizar(Tarea tarea);
         void Eliminar(int id);
         List<Tarea> Obtenertodo();
+        List<Tarea> OrdenarDesc();
+        List<Tarea> Tareapendiente();
 }
 }
